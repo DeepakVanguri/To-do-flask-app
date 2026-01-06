@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do Manager</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+    <h1>📝 To-Do Manager</h1>
+    <p class="subtitle">Organize your tasks efficiently</p>
+
+    <form action="/add" method="POST" class="task-form">
+        <input type="text" name="task" placeholder="Add a new task..." required>
+        <input type="date" name="date" required>
+        <button type="submit">Add Task</button>
+    </form>
+
+    <ul class="task-list">
+        {% for task in tasks %}
+        <li class="task-item {{ task.status }}">
+            <span>{{ task.title }}</span>
+            <span class="date">{{ task.date }}</span>
+            <div class="actions">
+                {% if task.status != 'Completed' %}
+                <a href="/complete/{{ task.id }}" class="complete">✓</a>
+                {% endif %}
+                <a href="/delete/{{ task.id }}" class="delete">✕</a>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+</body>
+</html>
